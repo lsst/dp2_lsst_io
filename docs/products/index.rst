@@ -61,6 +61,7 @@ Additional data products and information.
     time_measurements/index
     masks/index
     flags/index
+    deblender_products/index   
 
 
 User-generated products
