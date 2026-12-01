@@ -63,8 +63,11 @@ This will filter the table down to a single *r*-band image.
 **5. Display multiple images.**
 To display images side-by-side, each image must first be pinned.
 Clear the filter from step 4 so that all bands are showing.
-Then, one at a time, click on each row of the table to display its image and click the pin icon above the image (labeled "B" in Figure 1).
+Click on a row of the table to display its image, then click the pin icon above the image (labeled "B" in Figure 1).
 Pinned images are collected, in the order they were pinned, in a new "Pinned Images" tab at upper left (labeled "C" in Figure 2), which shows the number of images pinned.
+Pinning an image switches the view to this tab, and selecting a row of the table does not change the images shown there.
+To pin the next image, click on the tab labeled "Data Product: ivoa.ObsCore - data" at upper left, click on the next row of the table to display its image, and click the pin icon again.
+Repeat this for each row of the table.
 Once at least two images have been pinned, buttons appear in this tab to switch between viewing a single image or multiple images side-by-side (labeled "D" in Figure 2).
 
 .. figure:: images/portal-105-1-2.png
