@@ -61,13 +61,20 @@ In the table column for ``lsst_band``, use the drop-down table in the header (la
 This will filter the table down to a single *r*-band image.
 
 **5. Display multiple images.**
-To display up to eight images side-by-side, clear the filter from step 4 so that all bands are showing, then click on the icon displaying six little boxes above the single image (labeled "B" in Figure 1). Sort the images in wavelength order (i.e., *ugrizy*) by clicking the ``em_min`` table header to sort on that column.
+To display images side-by-side, each image must first be pinned.
+Clear the filter from step 4 so that all bands are showing.
+Click on a row of the table to display its image, then click the pin icon above the image (labeled "B" in Figure 1).
+Pinned images are collected, in the order they were pinned, in a new "Pinned Images" tab at upper left (labeled "C" in Figure 2), which shows the number of images pinned.
+Pinning an image switches the view to this tab, and selecting a row of the table does not change the images shown there.
+To pin the next image, click on the tab labeled "Data Product: ivoa.ObsCore - data" at upper left, click on the next row of the table to display its image, and click the pin icon again.
+Repeat this for each row of the table.
+Once at least two images have been pinned, buttons appear in this tab to switch between viewing a single image or multiple images side-by-side (labeled "D" in Figure 2).
 
 .. figure:: images/portal-105-1-2.png
     :name: portal-105-1-2
-    :alt: The Results tab after a query has been executed but displaying multiple images.
+    :alt: The Pinned Images tab displaying multiple images.
 
-    Figure 2: The results of the query above, but displaying multiple images, corresponding to deep coadds in each of the six bands listed in the table.
+    Figure 2: The "Pinned Images" tab (C), displaying multiple images corresponding to deep coadds in each of the six bands listed in the table. The buttons at upper left (D) switch between single and multiple image views.
 
 
 **6. Hide the active chart (plot).**
@@ -75,7 +82,7 @@ Open the left sidebar using the menu icon at upper left.
 Under "Results Layout," select a side-by-side view of the coverage/images panel and the tables panel, as in Figure 3.
 The layout should now resemble Figure 4.
 Note that if a different tab is selected at the upper left, the images may not appear.
-Click on the tab labeled "Data Product: ivoa.ObsCore-data" to change the view to the image display.
+Click on the tab labeled "Pinned Images" to change the view to the pinned images.
 
 .. figure:: images/portal-105-1-3.png
     :name: portal-105-1-3
