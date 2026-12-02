@@ -6,6 +6,12 @@ Log of major tutorial updates
 
 For a log of updates to the tutorial notebooks, see also the `GitHub pull request history for the tutorial-notebooks repository <https://github.com/lsst/tutorial-notebooks/pulls?q=is%3Apr+state%3Aclosed>`_.
 
+2026-12-02
+==========
+
+Released a new Notebook tutorial, 102.7, demonstrating how to cross-match the DP2 Object catalog with
+Gaia DR3 using LSDB.
+
 2026-11-30
 ==========
 
