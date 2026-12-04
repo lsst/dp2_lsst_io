@@ -113,27 +113,22 @@
 .. |deep_coadd_doi| replace:: *Citation*: **NSF-DOE Vera C. Rubin Observatory** (2026); Legacy Survey of Space and Time Data Preview 2: deep_coadd dataset type |doi_image| https://doi.org/10.71929/rubin/3382529 [:download:`BibTeX </bib/butler-deep_coadd.bib>`]
 .. |deep_coadd_butler_count| replace:: 925,460
 
-.. |template_coadd_doi| replace:: *Citation*: **NSF-DOE Vera C. Rubin Observatory** (2025); Legacy Survey of Space and Time Data Preview 2: template_coadd dataset type |doi_image| ``<doi-tbd>``
-.. |template_coadd_butler_count| replace:: ``<tbd>``
+.. |template_coadd_doi| replace:: *Citation*: **NSF-DOE Vera C. Rubin Observatory** (2026); Legacy Survey of Space and Time Data Preview 2: template_coadd dataset type |doi_image| https://doi.org/10.71929/rubin/17431196
+.. |template_coadd_butler_count| replace:: 890,585
 
-.. |visit_image_doi| replace:: *Citation*: **NSF-DOE Vera C. Rubin Observatory** (2025); Legacy Survey of Space and Time Data Preview 2: visit_image dataset type |doi_image| ``<doi-tbd>``
-.. |visit_image_butler_count| replace:: ``<tbd>``
+.. |visit_image_doi| replace:: *Citation*: **NSF-DOE Vera C. Rubin Observatory** (2026); Legacy Survey of Space and Time Data Preview 2: visit_image dataset type |doi_image| https://doi.org/10.71929/rubin/17431194
+.. |visit_image_butler_count| replace:: 4,988,654
 
-.. |difference_image_doi| replace:: *Citation*: **NSF-DOE Vera C. Rubin Observatory** (2025); Legacy Survey of Space and Time Data Preview 2: difference_image dataset type |doi_image| ``<doi-tbd>``
-.. |difference_image_butler_count| replace:: ``<tbd>``
+.. |difference_image_doi| replace:: *Citation*: **NSF-DOE Vera C. Rubin Observatory** (2026); Legacy Survey of Space and Time Data Preview 2: difference_image dataset type |doi_image| https://doi.org/10.71929/rubin/17431195
+.. |difference_image_butler_count| replace:: 3,552,364
 
-.. |raw_doi| replace:: *Citation*: **NSF-DOE Vera C. Rubin Observatory** (2025); Legacy Survey of Space and Time Data Preview 2: raw dataset type |doi_image| ``<doi-tbd>``
-.. |raw_butler_count| replace:: ``<tbd>``
+.. |raw_doi| replace:: *Citation*: **NSF-DOE Vera C. Rubin Observatory** (2026); Legacy Survey of Space and Time Data Preview 2: raw dataset type |doi_image| https://doi.org/10.71929/rubin/17431193
+.. |raw_butler_count| replace:: 5,339,820
 
 .. |survey_property_doi| replace:: *Citation*: **NSF-DOE Vera C. Rubin Observatory** (2026); Legacy Survey of Space and Time Data Preview 2: survey property dataset type |doi_image| https://doi.org/10.71929/rubin/3382530
 .. |survey_property_butler_count| replace:: 84
 
-.. |calibrations_doi| replace:: *Citation*: **NSF-DOE Vera C. Rubin Observatory** (2026); Legacy Survey of Space and Time Data Preview 2: calibrations dataset type |doi_image| ``<doi-tbd>``
+.. |calibrations_doi| replace:: *Citation*: **NSF-DOE Vera C. Rubin Observatory** (2026); Legacy Survey of Space and Time Data Preview 2: calibrations dataset type |doi_image| https://doi.org/10.71929/rubin/17431192
 
 .. |standard_passband_doi| replace:: *Citation*: **NSF-DOE Vera C. Rubin Observatory** (2026); Legacy Survey of Space and Time Data Preview 2: standard_passband dataset type |doi_image| https://doi.org/10.71929/rubin/3382558
 .. |standard_passband_butler_count| replace:: 6
-
-
-
-
-
