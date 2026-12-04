@@ -59,6 +59,7 @@ Additional data products and information.
     bandpasses/index
     filter_transformations/index
     time_measurements/index
+    masks/index
     flags/index
 
 

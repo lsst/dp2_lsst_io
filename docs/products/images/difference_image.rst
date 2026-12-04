@@ -63,7 +63,7 @@ Image: sky pixel data in flux units of nJy.
 Variance: uncertainty (noise) in the flux in units of nJy^2.
 
 Mask: an integer bitmask of representative flag values that indicate processing status or issues.
-See :doc:`/products/images/visit_image_mask_planes`.
+See :doc:`/products/masks/visit_image_mask_planes`.
 
 
 Metadata

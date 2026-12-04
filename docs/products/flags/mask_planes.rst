@@ -4,7 +4,7 @@
 Connection to image mask planes
 ###############################
 
-Catalog ``pixelFlags_*`` columns are derived directly from the image :ref:`mask planes <images-mask-planes>`.
+Catalog ``pixelFlags_*`` columns are derived directly from the :doc:`/products/masks/index`.
 Each relevant mask-plane bit set in the pixels of a source's footprint propagates to the corresponding pixel flag in the catalog.
 
 **New for DP2:**

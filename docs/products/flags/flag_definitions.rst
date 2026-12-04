@@ -22,7 +22,7 @@ Pixel quality flags
 ``{band}_pixelFlags_*`` (Object table) or ``pixelFlags_*`` (Source tables).
 
 **Purpose:**
-To report on the mask-plane status of the pixels in a source's footprint, derived from the image :doc:`/products/images/mask_planes` as explained in :doc:`/products/flags/mask_planes`.
+To report on the mask-plane status of the pixels in a source's footprint, derived from the image :doc:`/products/masks/index` as explained in :doc:`/products/flags/mask_planes`.
 
 **Key points:**
 Flags without a ``Center`` suffix are set if *any* pixel in the footprint carries the corresponding mask bit; ``Center`` variants are set only if a pixel in the central 3×3 box carries it.

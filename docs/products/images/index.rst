@@ -57,19 +57,6 @@ Individual observations are processed and calibrated to produce visit images, an
     difference_image
 
 
-Mask planes
-===========
-
-Image mask planes.
-
-.. toctree::
-    :maxdepth: 1
-    :titlesonly:
-    :glob:
-
-    mask_planes
-
-
 Raw exposures
 =============
 
