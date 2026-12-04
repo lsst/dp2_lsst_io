@@ -1,8 +1,8 @@
-.. _images-mask-planes:
+.. _masks:
 
-###########
-Mask planes
-###########
+#################
+Image mask planes
+#################
 
 In the LSST Science Pipelines, each processed image includes not only the measured flux values but also a companion bit mask image that records the condition of every pixel.
 These mask planes encode information about detector defects, cosmic rays, saturation, missing data, and other effects that influence data quality.
