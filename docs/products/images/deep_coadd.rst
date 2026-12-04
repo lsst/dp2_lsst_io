@@ -56,6 +56,16 @@ Variance: uncertainty (noise) in the flux in units of nJy^2.
 Mask: an integer bitmask of representative flag values that indicate processing status or issues.
 See :doc:`/products/masks/deep_coadd_mask_planes`.
 
+Background
+----------
+
+The image plane has had the "object" background model subtracted.
+This model, used in the production of the Object catalog, is fitted on relatively small spatial scales to reduce blending and remove scattered light.
+However, this also results in the removal of some astrophysical flux on larger scales.
+
+Each deep coadd also stores an alternative "pretty" (visualization) background model, optimized for visually attractive images.
+Applying it restores more of the flux on larger spatial scales, but can leave in scattered light and some instrumental backgrounds, and it is not validated for quantitative measurements.
+
 Metadata
 --------
 

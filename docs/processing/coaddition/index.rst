@@ -86,3 +86,5 @@ Coadd background subtraction
 ============================
 
 After image coaddition, a background residual is fit and subtracted following a procedure similar to that described in :doc:`/processing/calibration/backgrounds`. The coadd background is estimated in 128x128-pixel bins, which are interpolated with a 6th-order Akima spline.
+This "object" background is the one subtracted from the deep coadd images and used for source detection and measurement; because it is fit on relatively small scales, it also removes some astrophysical flux on larger scales.
+A second, "pretty" (visualization) background model is also stored with each deep coadd; it retains more of the flux on larger spatial scales to produce visually attractive images, but is not validated for quantitative science (see :doc:`/products/images/deep_coadd`).
