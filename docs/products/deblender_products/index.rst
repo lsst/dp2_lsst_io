@@ -21,7 +21,7 @@ Butler
 
 * |object_scarlet_models_doi|
 * Dataset type: ('object_scarlet_models', {**skymap**, **tract**, **patch**}, LsstScarletModelData)
-* Format: Parquet
+* Format: Application-specific zip file of JSON objects (readable by ``meas_extensions_scarlet``)
 * Number of Butler datasets: |object_scarlet_models_butler_count|
 
 Description
