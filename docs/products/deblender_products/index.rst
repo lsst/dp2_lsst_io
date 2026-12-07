@@ -1,10 +1,10 @@
 .. _object-scarlet-models:
 
 #####################
-Object Scarlet models
+Object scarlet models
 #####################
 
-An archive of Scarlet-deblended models as JSON objects.
+An archive of scarlet-deblended models as JSON objects.
 
 Access
 ======
