@@ -47,3 +47,4 @@ pandas = "https://pandas.pydata.org/pandas-docs/version/2.2/"
 
 [sphinx.redirects]
 "products/catalogs/mpcorb" = "products/catalogs/mpc_orbits"
+"products/catalogs/object_scarlet_models" = "products/deblender_products/index"
