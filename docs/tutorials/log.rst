@@ -6,6 +6,12 @@ Log of major tutorial updates
 
 For a log of updates to the tutorial notebooks, see also the `GitHub pull request history for the tutorial-notebooks repository <https://github.com/lsst/tutorial-notebooks/pulls?q=is%3Apr+state%3Aclosed>`_.
 
+2026-12-09
+==========
+
+Updated Notebook tutorial 103.5 to add an example of displaying an image with sexagesimal coordinates
+using ``afwDisplay``, and to remove the ``extent`` argument from the ``imshow`` examples.
+
 2026-12-02
 ==========
 
