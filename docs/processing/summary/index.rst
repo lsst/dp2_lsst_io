@@ -10,6 +10,7 @@ Arrows represent the connections between tasks and data products, including inpu
 Each stage finishes with all the analysis needed to validate that it is complete, and move onto the next stage.
 Note that not every product in the graph is a final user-facing image or catalog (many are intermediate products).
 
+.. _processing_stage1:
 
 Stage 1
 =======
@@ -26,6 +27,7 @@ Then, analysis is performed on the initial calibrated single-visit images in pre
 :download:`Download the PDF for Stage 1 <images/DP2-stage1-figure.pdf>`.
 
 
+.. _processing_stage2:
 
 Stage 2
 =======
@@ -41,6 +43,7 @@ Multi-visit and full-visit recalibration, including :doc:`/processing/calibratio
 :download:`Download the PDF for Stage 2 <images/DP2-stage2-figure.pdf>`.
 
 
+.. _processing_stage3:
 
 Stage 3
 =======
@@ -57,6 +60,7 @@ This stage also produces template coadds that are used for difference imaging.
 
 :download:`Download the PDF for Stage 3 <images/DP2-stage3-figure.pdf>`.
 
+.. _processing_stage4:
 
 Stage 4
 =======
