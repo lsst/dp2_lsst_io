@@ -23,13 +23,6 @@ Rubin staff will respond to all questions posted there.
 
 ----
 
-.. note::
-
-   Early Data Preview 2 provides ``deep_coadd`` images only.
-   Visit, difference, and template images are added with the full DP2 release; once available, the same
-   SIAv2 interface can be used to query for them by selecting the corresponding calibration level and
-   data product subtype.
-
 **1. Go to the RSP and enter the Portal Aspect.**
 In a web browser, go to `data.lsst.cloud <https://data.lsst.cloud/>`_, click on the "Portal" panel, and log in.
 

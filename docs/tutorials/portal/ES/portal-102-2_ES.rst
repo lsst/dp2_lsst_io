@@ -23,13 +23,6 @@ El equipo de Rubin responderá a todas las preguntas publicadas allí.
 
 ----
 
-.. note::
-
-   La Vista Previa de Datos Preliminares 2 sólo proporciona imágenes ``deep_coadd`` (coagregadas profundas).
-   Imágenes de visita, diferenciales y de referencia serán agregadas con la divulgación completa de DP2; una vez que estén disponibles, la misma
-   interfaz SIAv2 podrá ser utilizada para realizar consultas sobre ellas seleccionando el nivel de calibración y
-   el subtipo de producto de datos correspondientes.
-
 **1. Iniciar sesión en el RSP y acceder a la Faceta Portal.**
 En un navegador web, ir a `data.lsst.cloud <https://data.lsst.cloud/>`_, seleccionar el panel de la Faceta "Portal" e iniciar sesión.
 

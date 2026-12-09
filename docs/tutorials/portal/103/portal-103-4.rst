@@ -28,8 +28,9 @@ Click on the "DP1 & DP2 Images" tab, then click the "EDIT ADQL" button in the up
 
 **2. Create an ADQL query for images.**
 When building an ADQL query for images, select the columns needed to identify and retrieve the image products.
-For Early Data Preview 2, only deep‑coadd images are available, so the query below includes only the metadata relevant to calibration‑level 3 coadds.
-This query retrieves deep-coadd images that overlap the coordinates RA, Dec = 53.13, -28.1 degrees in the ECDFS field.
+The ``ivoa.ObsCore`` table contains ``visit_image`` images (calibration level 2) and ``deep_coadd``, ``template_coadd``, and ``difference_image`` images (calibration level 3), and the ``calib_level`` and ``dataproduct_subtype`` constraints select which type is returned.
+This query retrieves ``deep_coadd`` images with centers within 0.5 degrees of the coordinates RA, Dec = 53.13, -28.1 degrees in the ECDFS field.
+To retrieve another image type instead, change these two constraints, for example to ``calib_level = 2`` and ``dataproduct_subtype = 'lsst.visit_image'``.
 
 .. code:: sql
 
