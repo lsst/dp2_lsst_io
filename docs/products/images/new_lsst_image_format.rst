@@ -44,7 +44,7 @@ It has its own `~lsst.images.Box`, `~lsst.images.psfs.PointSpreadFunction`, `~ls
 Public LSST data products generally have their own Python class in :external+lsst.images:ref:`lsst.images`, allowing us to tailor those classes better to how we have characterized them.
 These almost always inherit from `~lsst.images.MaskedImage`, which combines the image itself with a multi-plane bitmask, and a variance image.
 
-An `~lsst.images.Image` is conceptually just a `numpy.ndarray` with optional units (via `astropy.units`), a `~lsst.images.SkyProjection`, and a `~lsst.images.Image.yx0` offset that allows its pixel origin to be something other than ``(0, 0)`` (see :external+lsst.tadpl:ref:`image-slicing-and-boxes`).
+An `~lsst.images.Image` is conceptually just a `numpy.ndarray` with optional units (via `astropy.units`), a `~lsst.images.SkyProjection`, and a `~lsst.images.Image.yx0` offset that allows its pixel origin to be something other than ``(0, 0)`` (see `Image slicing and boxes<https://tadpl.lsst.io/user-guide/image-slicing-and-boxes.html>`_).
 
 
 .. _images-new-cell-based:
