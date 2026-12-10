@@ -36,15 +36,15 @@ Together with the ``INDEX`` table, this improves our ability to do partial fast 
 The new ``lsst.images`` classes
 ===============================
 
-As it's designed to stand on its own, :external+lsst.images:ref:`lsst.images` doesn't rely on any of the types in ``lsst.afw``.
-It has its own `~lsst.images.Box`, `~lsst.images.psfs.PointSpreadFunction`, `~lsst.images.SkyProjection`, etc. (often backed by other packages, like Piff for PSFs, Starlink AST for coordinate transforms, and Shapely for polygons).
+The image data products are built from the general-purpose types of `tadpl <https://tadpl.lsst.io/>`_, and do not rely on any of the types in ``lsst.afw``.
+It has its own `tadpl.Box`, `tadpl.psfs.PointSpreadFunction`, `tadpl.SkyProjection`, etc. (often backed by other packages, like Piff for PSFs, Starlink AST for coordinate transforms, and Shapely for polygons).
 
 .. TODO: add and link to a "For astropy users" doc page in lsst.images.  This is where we will discuss the difference in how LSST and Astropy approach subimage indexing and hence SkyProjection/WCS.
 
 Public LSST data products generally have their own Python class in :external+lsst.images:ref:`lsst.images`, allowing us to tailor those classes better to how we have characterized them.
-These almost always inherit from `~lsst.images.MaskedImage`, which combines the image itself with a multi-plane bitmask, and a variance image.
+These almost always inherit from `tadpl.MaskedImage`, which combines the image itself with a multi-plane bitmask, and a variance image.
 
-An `~lsst.images.Image` is conceptually just a `numpy.ndarray` with optional units (via `astropy.units`), a `~lsst.images.SkyProjection`, and a `~lsst.images.Image.yx0` offset that allows its pixel origin to be something other than ``(0, 0)`` (see :external+lsst.images:ref:`image-slicing-and-boxes`).
+An `tadpl.Image` is conceptually just a `numpy.ndarray` with optional units (via `astropy.units`), a `tadpl.SkyProjection`, and a `tadpl.GeneralizedImage` ``yx0`` offset that allows its pixel origin to be something other than ``(0, 0)`` (see `Image slicing and boxes <https://tadpl.lsst.io/user-guide/image-slicing-and-boxes.html>`_).
 
 
 .. _images-new-cell-based:
