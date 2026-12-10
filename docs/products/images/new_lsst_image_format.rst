@@ -44,7 +44,7 @@ It has its own `Box <https://tadpl.lsst.io/api/tadpl.Box.html>`_, `PointSpreadFu
 Public LSST data products generally have their own Python class in :external+lsst.images:ref:`lsst.images`, allowing us to tailor those classes better to how we have characterized them.
 These almost always inherit from `MaskedImage <https://tadpl.lsst.io/api/tadpl.MaskedImage.html>`_, which combines the image itself with a multi-plane bitmask, and a variance image.
 
-An `Image <https://tadpl.lsst.io/api/tadpl.Image.html>`_ is conceptually just a `numpy.ndarray` with optional units (via `astropy.units`), a `SkyProjection <https://tadpl.lsst.io/api/tadpl.SkyProjection.html>`_, and a `GeneralizedImage.yx0 <https://tadpl.lsst.io/api/tadpl.GeneralizedImage.html#tadpl.GeneralizedImage.yx0>`_ offset that allows its pixel origin to be something other than ``(0, 0)`` (see `Image slicing and boxes<https://tadpl.lsst.io/user-guide/image-slicing-and-boxes.html>`_).
+An `Image <https://tadpl.lsst.io/api/tadpl.Image.html>`_ is conceptually just a `numpy.ndarray` with optional units (via `astropy.units`), a `SkyProjection <https://tadpl.lsst.io/api/tadpl.SkyProjection.html>`_, and a `GeneralizedImage.yx0 <https://tadpl.lsst.io/api/tadpl.GeneralizedImage.html#tadpl.GeneralizedImage.yx0>`_ offset that allows its pixel origin to be something other than ``(0, 0)`` (see `Image slicing and boxes <https://tadpl.lsst.io/user-guide/image-slicing-and-boxes.html>`_).
 
 
 .. _images-new-cell-based:
