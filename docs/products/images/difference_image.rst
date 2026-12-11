@@ -4,7 +4,7 @@
 Difference image
 ################
 
-The result of subtracting a template coadd from a visit image.
+The result of subtracting a template coadd from a direct visit image.
 
 |difference_image_doi|
 
@@ -39,7 +39,7 @@ Dataproduct subtype: ``lsst.difference_image``
 Description
 ===========
 
-Difference images are created by taking template coadd images, then resizing, warping, PSF-matching, and scaling them to a given visit image, and subtracting the result from the visit image.
+Difference images are created by taking template coadd images, then resizing, warping, PSF-matching, and scaling them to a given visit image, and subtracting the result from the direct visit image.
 Each individual difference image contains data from one of the camera's detectors.
 
 Difference images contain sources of residual flux from the subtraction, both positive and negative.
