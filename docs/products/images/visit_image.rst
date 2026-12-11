@@ -4,7 +4,7 @@
 Visit image
 ###########
 
-Individual processed and calibrated sky images.
+Individual processed and calibrated direct sky images.
 
 |visit_image_doi|
 
@@ -40,7 +40,7 @@ Description
 ===========
 
 Raw images from the camera undergo processing that includes instrument signature removal (ISR), image calibration (photometric and astrometric), and PSF estimation.
-The result is a fully calibrated visit image.
+The result is a fully calibrated direct (i.e. non-differenced) visit image. 
 
 Each individual visit image contains data from one of the camera's detectors.
 Visit images are rotated, and are not aligned north-up east-left, such that ``RA, Dec`` do not correspond to ``x, y``.
