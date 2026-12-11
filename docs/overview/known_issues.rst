@@ -92,7 +92,7 @@ Coadd astrometry: galaxy RA bias
 --------------------------------
 
 Galaxy Right Ascension (but not Declination) has a magnitude-dependent bias, seen when compared to external catalogs (Euclid, DES, and others) and confirmed in injection runs.
-This may be related to the way the aperture used in ``SdssCentroid`` grows with source brightness.
+We do not have an explanation for this effect.
 Exponential and Sersic model centroids, which have a free centroid parameter, are generally more accurate and have a smaller bias.
 
 
@@ -120,6 +120,9 @@ Photometrically-derived background offset QA plots reveal systematic oversubtrac
 DP2 includes many dense regions, making this effect more pronounced.
 This oversubtraction can affect photometry and PSF estimation in crowded fields.
 
+Some amount of oversubtraction is a deliberate choice, as a way to mitigate challenging deblending scenarios and/or biases in the measurements of the neighbors of large objects (especially bright stars).
+But we believe the current level of oversubtraction is more than we actually need for our current deblender.
+
 Absolute calibration: AB offsets
 --------------------------------
 
@@ -135,8 +138,6 @@ These offsets are smaller than those discovered and corrected prior to DP1, but 
 
 Users who compute synthetic photometry using the DP2 relative passbands should therefore expect the resulting synthetic magnitudes to differ from observed DP2 photometry by the offsets listed below.
 
-
-
 The offset is defined as
 
 .. math::
@@ -149,14 +150,11 @@ Thus, to place observed DP2 photometry onto the AB system, subtract the offsets:
 
    m_{AB} = m_{obs} - m_{offset}.
 
-
-
 These offsets will be removed for Rubin DR1, when the final standard passbands, constrained by LSSTCam in-situ throughput measurements and an updated absolute calibration of The Monster reference catalog, are adopted.
 
 
 AB Magnitude Offsets for the LSST DP2 Photometric System
 --------------------------------------------------------
-
 
 +------+--------+-----------------+----------------+-------------+
 | band | n_band |m_obs\*          |m_AB\*\*        |m_offset     |
@@ -174,15 +172,12 @@ AB Magnitude Offsets for the LSST DP2 Photometric System
 | y    | 10     | 16.237          | 16.238         | -0.002      |
 +------+--------+-----------------+----------------+-------------+
 
-
 \* Observed LSST DP2 magnitude for the HST spectrophotometric standard
 C26202, computed as the median of all source-table magnitude measurements
 in the corresponding band.
 
 \*\* Synthetic AB magnitude derived from the HST/STIS reference spectrum
 ``c26202_stiswfcnic_007`` of C26202 and integrated through the DP2 relative bandpass for the corresponding filter provided by FGCM.
-
-
 
 Aperture flux uncertainties
 ---------------------------
@@ -260,9 +255,8 @@ Users who are concerned that inclusion of forced measurements for objects for wh
 Background subtraction
 =======================
 
-The ``SkyCorrectionTask`` that performs full-focal-plane background correction is not designed to accommodate detector-to-detector offsets in the input data.
+The ``SkyCorrectionTask`` that performs full-focal-plane background correction (which feeds the "pretty" backgrounds attached to the ``deep_coadd`` products, not our default backgrounds) is not designed to accommodate detector-to-detector offsets in the input data.
 These offsets arise from several sources, including E2V/ITL sensor differences, offset detectors, and offset REBs, and are more pronounced in the u and y bands.
-A new full-focal-plane background fitter is under development but was not ready for DP2.
 
 Incorrect background marked in visit image
 ------------------------------------------
@@ -314,8 +308,8 @@ Object catalog
 Objects spanning multiple cell footprints
 -----------------------------------------
 
-There is no column to identify objects whose cells span multiple footprints, and which therefore effectively have ``INEXACT_PSF`` for their measurements.
-What to do about this has not yet been decided.
+There is no column to identify objects whose footprints span multiple cells with different visits contributing, and which therefore effectively have ``INEXACT_PSF`` for their measurements.
+In future releases we will either mark these objects with ``INEXACT_PSF`` or define a new flag of them.
 
 Duplicate or missing objects near patch boundaries
 --------------------------------------------------
@@ -327,9 +321,10 @@ Similarly, the ``exponential_ra``/``exponential_dec`` and ``sersic_ra``/``sersic
 Matching to the object_shear_all table
 --------------------------------------
 
-The ``object_shear_all`` table has a completely different set of rows from the Object table: it includes rows with ``is_tract_inner == False``, but not rows with ``is_patch_inner == False``.
-Users will need to be careful when comparing or matching the two tables.
+The ``object_shear_all`` table has a completely different set of rows from the Object table.
+This is intentional: matching the shear table to any set of detections sabotages its ability to calibrate detection biases.
 
+Users applying similar code to both tables (even when not matching them) should also be aware that ``object_shear_all`` also contains ``tract``-overlap deduplicates, while Object does not.
 
 Bug in calculation of blendedness parameter
 -------------------------------------------
@@ -341,7 +336,6 @@ The ``inputCount`` column is incorrect
 
 In the ``Object`` table, the ``<f>_inputCount`` column is the sum of *all* visits that overlap the object's coordinates, not the sum of the visits that actually contributed to the deep coadd cell in which that object is located.
 Instead of  ``<f>_inputCount``, use the deep coadd image provenance data to get the contributing visits at a given location, as demonstrated in the :doc:`Tutorial </tutorials/index>` notebook for the deep coadd images (see the 202-series of tutorials on images).
-
 
 
 .. _issues_dia:
