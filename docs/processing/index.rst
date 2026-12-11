@@ -4,11 +4,6 @@
 Data processing
 ###############
 
-.. important::
-
-   Early Data Preview 2 data are available. These webpages are under development, and will continue to evolve.
-
-
 A high-level overview of the Data Release Processing (DRP) steps which generated the data products.
 All processing was done with the `LSST Science Pipelines <https://pipelines.lsst.io/>`_.
 

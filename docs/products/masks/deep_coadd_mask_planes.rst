@@ -15,8 +15,8 @@ Each plane corresponds to a bit in the coadd mask and reflects the propagation o
 Deep coadd (cell coadd) mask planes
 -----------------------------------
 
-The Early Data Preview 2 (EDP2) ``deep_coadd`` images are **cell-based coadds**.
-The planes below are those present in the EDP2 ``deep_coadd`` mask schema, in bit order.
+The DP2 ``deep_coadd`` images are **cell-based coadds**.
+The planes below are those present in the ``deep_coadd`` mask schema, in bit order.
 The pipeline enforces the implication chain ``SATURATED`` ⇒ ``REJECTED`` ⇒ ``INEXACT_PSF``, and ``CLIPPED`` ⇒ ``REJECTED``.
 
 ``NO_DATA``
@@ -64,7 +64,8 @@ Template coadds and other non-cell (``assemble_coadd``) coadds carry the visit-l
 .. important::
 
    The additional planes in this subsection are taken from the ``lsst.images`` pipeline definitions.
-   They have not been verified against released EDP2 data (EDP2 serves the ``deep_coadd`` cell coadds); treat this list as provisional pending the full DP2 release.
+   They have not been verified against released DP2 data (DP2 serves the ``deep_coadd`` cell coadds); this will be investigated and the following may change.
+
 
 ``BAD``
     Bad pixel in the instrument, including bad amplifiers.

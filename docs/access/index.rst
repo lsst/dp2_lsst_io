@@ -2,11 +2,6 @@
 Data access
 ###########
 
-.. important::
-
-   Early Data Preview 2 data are available. These webpages are under development, and will continue to evolve.
-
-
 Services, tools, and policies for accessing the alerts and the Prompt data products.
 
 **Data Policy:** Only Rubin data rights holders may have an account in the Rubin Science Platform (RSP) and access to Data Preview 2.
