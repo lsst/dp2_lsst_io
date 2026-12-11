@@ -96,6 +96,8 @@ Short tutorials with a learning objective of how to use a single RSP function or
     105/notebook-105-2.rst
     105/notebook-105-3.rst
     105/notebook-105-4.rst
+    105/notebook-105-6.rst
+    105/notebook-105-7.rst
 
 
 .. _notebook-200:
@@ -140,7 +142,11 @@ Tutorials with a learning objective of understanding one of the data products.
     :glob:
 
     202/notebook-202-1.rst
+    202/notebook-202-2.rst
+    202/notebook-202-3.rst
+    202/notebook-202-4.rst
     202/notebook-202-5.rst
+    202/notebook-202-6.rst
 
 
 
@@ -162,6 +168,7 @@ Tutorials with a learning objective of understanding one of the data products.
     :titlesonly:
     :glob:
 
+    204/notebook-204-1.rst
     204/notebook-204-2.rst
     204/notebook-204-3.rst
     204/notebook-204-4.rst
