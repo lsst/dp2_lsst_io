@@ -40,6 +40,9 @@ The result is a fully calibrated visit image.
 Each individual visit image contains data from one of the camera's detectors.
 Visit images are rotated, and are not aligned north-up east-left, such that ``RA, Dec`` do not correspond to ``x, y``.
 
+Visit images are also referred to as the "science" or "direct" image (and a deprecated term is "calexp".
+In the :doc:`/products/catalogs/dia_object` and :doc:`/products/catalogs/dia_source` tables, columns with ``scienceFlux`` refer to a flux measured on the visit image.
+
 Processing
 ----------
 
