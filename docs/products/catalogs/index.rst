@@ -25,7 +25,6 @@ Measurements on the deep coadd images at the locations of all detected objects.
 
     object
     object_shear
-    isolated_star_stellar_motions
 
 
 Source and forced source
@@ -40,6 +39,7 @@ Measurements on the individual images at the locations of all objects.
 
     source
     forced_source
+    isolated_star_stellar_motions
 
 
 Difference image analysis (DIA)
