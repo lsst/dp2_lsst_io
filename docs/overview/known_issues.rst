@@ -264,6 +264,13 @@ The ``SkyCorrectionTask`` that performs full-focal-plane background correction i
 These offsets arise from several sources, including E2V/ITL sensor differences, offset detectors, and offset REBs, and are more pronounced in the u and y bands.
 A new full-focal-plane background fitter is under development but was not ready for DP2.
 
+Incorrect background marked in visit image
+------------------------------------------
+
+By default, visit images are returned to the user with the ``subtracted`` background subtracted.
+However, in the visit image metadata, the ``skyCorr`` background has been accidentally marked as "detected".
+A fix is being devised, and once it has been implemented and validated the 202-series :doc:`/tutorials/notebook/index` on visit images, and the 105-series tutorial on background subtraction, will be updated to demonstrate how to work with the subtracted backgrounds.
+
 
 .. _issues_coadds:
 
