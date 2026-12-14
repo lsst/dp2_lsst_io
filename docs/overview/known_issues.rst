@@ -268,7 +268,7 @@ Incorrect background marked in visit image
 ------------------------------------------
 
 By default, visit images are returned to the user with the ``subtracted`` background subtracted.
-However, in the visit image metadata, the ``skyCorr`` background has been accidentally marked as "detected".
+However, in the visit image metadata, the ``skyCorr`` background has been accidentally marked as "subtracted".
 A fix is being devised, and once it has been implemented and validated the 202-series :doc:`/tutorials/notebook/index` on visit images, and the 105-series tutorial on background subtraction, will be updated to demonstrate how to work with the subtracted backgrounds.
 
 
