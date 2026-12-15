@@ -36,6 +36,7 @@ ignore = [
     "https://iopscience.iop.org/", # returns 403 to linkcheck, DM-56293
     "https://doi.org/10.3847/.*", # redirects to iopscience, DM-56293
     "https://data.lsdb.io/", # temporary to unblock PR
+    "https://scixplorer.org/.*", # there's a human test
 ]
 
 [sphinx.intersphinx.projects]

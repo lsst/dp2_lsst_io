@@ -5,4 +5,4 @@
 #################################
 
 .. raw:: html
-    :file: 105_4_Synthetic_Source_Injection.html
+    :file: 105_4_Synthetic_source_injection.html

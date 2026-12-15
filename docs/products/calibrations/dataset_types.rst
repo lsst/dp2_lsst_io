@@ -1,13 +1,8 @@
 .. _calibrations-dataset-types:
 
-#######################################
+################################
 Calibration Butler dataset types
-#######################################
-
-.. important::
-
-   Calibration images are not part of Early Data Preview 2 (EDP2); they will be delivered with the full DP2 release.
-   For more information, see "Rubin Plans for an Early Science Program" (`RTN-011 <https://ls.st/rtn-011>`__).
+################################
 
 The calibration products are accessed via the Butler as a number of dataset types.
 The combined bias, dark, and flat frames described on the

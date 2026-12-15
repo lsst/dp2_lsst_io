@@ -25,13 +25,12 @@ Measurements on the deep coadd images at the locations of all detected objects.
 
     object
     object_shear
-    isolated_star_stellar_motions
 
 
 Source and forced source
 ========================
 
-Measurements on the individual images at the locations of all objects.
+Measurements on the visit images at the locations of detected sources or objects.
 
 .. toctree::
     :maxdepth: 1
@@ -40,6 +39,7 @@ Measurements on the individual images at the locations of all objects.
 
     source
     forced_source
+    isolated_star_stellar_motions
 
 
 Difference image analysis (DIA)
@@ -78,7 +78,7 @@ Associations and derived properties for previously known small bodies detected i
 Observational metadata
 ======================
 
-Metadata for observations (visits and detectors) and the sky map (tracts and patches).
+Metadata for observations (visits and detectors), the sky map (tracts and patches), and the deep coadd images.
 
 .. toctree::
     :maxdepth: 1

@@ -9,11 +9,6 @@ Individual processed and calibrated sky images.
 |visit_image_doi|
 
 
-.. important::
-
-   Early Data Preview 2 (EDP2) has limited image data products, deep coadd images only. The raw, visit, difference, and template images will be added in the "Full" Data Preview 2 release expected Oct-Dec 2026. The metadata and source measurements for the deep coadd, visit, and difference images are available in the catalogs. See `RTN-011 <https://rtn-011.lsst.io/>`_ for details.
-
-
 Access
 ======
 
@@ -44,6 +39,9 @@ The result is a fully calibrated visit image.
 
 Each individual visit image contains data from one of the camera's detectors.
 Visit images are rotated, and are not aligned north-up east-left, such that ``RA, Dec`` do not correspond to ``x, y``.
+
+Visit images are also referred to as the "science" or "direct" image (and a deprecated term is "calexp").
+In the :doc:`/products/catalogs/dia_object` and :doc:`/products/catalogs/dia_source` tables, columns with ``scienceFlux`` refer to a flux measured on the visit image.
 
 Processing
 ----------

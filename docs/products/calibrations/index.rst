@@ -4,13 +4,7 @@
 Calibrations
 ############
 
-.. important::
-
-   Calibration images are not part of Early Data Preview 2 (EDP2); they will be delivered with the full DP2 release.
-   For more information, see "Rubin Plans for an Early Science Program" (`RTN-011 <https://ls.st/rtn-011>`__).
-
 Calibration products (e.g., combined bias, dark, and flat frames).
-
 
 |calibrations_doi|
 

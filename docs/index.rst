@@ -4,17 +4,11 @@
 Vera C. Rubin Observatory Data Preview 2 (DP2)
 ##############################################
 
-**Early DP2 release date:** Monday July 27 2026
+**Release date:** December 15 2026
 
-**Full DP2 release date:** expected Dec 2026
-
-.. important::
-
-   Early Data Preview 2 (EDP2) has limited image data products (deep coadd images only), but has all catalogs, including measurements made on the processed visit and difference images. See `RTN-011 <https://rtn-011.lsst.io/>`_ for the full DP2 timeline.
-
-
-Data Preview 2 contains image and catalog products from the Rubin Science Pipelines v30 processing of early observations obtained with LSSTCam from April 2025 to January 2026.
+Data Preview 2 contains image and catalog products from the Rubin Science Pipelines v30 processing of observations obtained with LSSTCam from April 2025 to January 2026.
 Coadded images and catalogs cover ~3000 square degrees; single-epoch images and catalogs cover ~15,000 square degrees.
+An "early" version (EDP2) with catalogs and deep coadd images was released July 27 2026
 
 *Dataset* |dataset_doi|.
 To be used when citing the DP2 dataset and this documentation (the link is self-referential).

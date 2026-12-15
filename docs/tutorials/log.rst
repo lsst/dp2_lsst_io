@@ -6,6 +6,12 @@ Log of major tutorial updates
 
 For a log of updates to the tutorial notebooks, see also the `GitHub pull request history for the tutorial-notebooks repository <https://github.com/lsst/tutorial-notebooks/pulls?q=is%3Apr+state%3Aclosed>`_.
 
+2026-12-15
+==========
+
+Released visit, difference, template, and raw images, and accompanying tutorials.
+Updated the RSP Notebook Aspect recommended image to r30.0.13.
+
 2026-12-02
 ==========
 
