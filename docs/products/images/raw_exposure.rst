@@ -12,7 +12,7 @@ Unprocessed exposure from camera readout.
 Access
 ======
 
-The raw exposures are accessible via the Butler, SIA, and TAP services.
+The raw exposures are accessible via the Butler.
 
 Butler
 ------
@@ -20,15 +20,6 @@ Butler
 * Dataset type: ('raw', {band, **instrument**, day_obs, **detector**, group, physical_filter, **exposure**}, Exposure)
 * Format: FITS
 * Number of Butler datasets: |raw_butler_count|
-
-SIA and TAP
------------
-
-Schema: `ObsCore table <https://sdm-schemas.lsst.io/ivoa_obscore.html>`_
-
-IVOA calibration level: 1
-
-Dataproduct subtype: ``lsst.raw``
 
 
 Description
