@@ -17,7 +17,7 @@ To be used when citing the DP2 dataset and this documentation (the link is self-
 
 **Data Policy:** Only Rubin data rights holders may have an account in the Rubin Science Platform (RSP) and access to Data Preview 2.
 All scientists and students in the US and Chile, plus named members of international in-kind teams, have Rubin data rights.
-`Learn more about the Rubin data policy <https://rubinobservatory.org/for-scientists/data-products/data-policy>`_.
+`Learn more about the Rubin data policy <https://rubinobservatory.org/for-scientists/data-policy>`_.
 
 
 Overview
