@@ -337,6 +337,18 @@ The ``inputCount`` column is incorrect
 In the ``Object`` table, the ``<f>_inputCount`` column is the sum of *all* visits that overlap the object's coordinates, not the sum of the visits that actually contributed to the deep coadd cell in which that object is located.
 Instead of  ``<f>_inputCount``, use the deep coadd image provenance data to get the contributing visits at a given location, as demonstrated in the :doc:`Tutorial </tutorials/index>` notebook for the deep coadd images (see the 202-series of tutorials on images).
 
+Unintentionally low detection thresholds
+----------------------------------------
+
+The detection algorithm we run on coadds includes a self-calibration step, in which measurements are performed on nominally empty areas of sky and used to adjust the detection threshold and background level to correct for correlated noise and overall offsets.
+This behavior was added in 2018 to push our detections fainter in HSC deep fields, where visually-apparent faint galaxies were previously being missed, and by that measure, it seemed to work.
+But the threshold correction was always the reciprocal of what it should have been, and our assumption that the noise correlations cause the missing detections was backward.
+The net effect in DP2 is that our effective coadd detection threshold is often closer to 4-sigma than 5-sigma, and hence false detection rates are higher than they should be.
+
+Users are advised to always filter objects by the most relevant flux S/N for their science cases to mitigate this (this is always a good idea, even in the absence of thresholding bugs).
+
+The actual cause of missing detections in HSC deep fields is not currently understood, and we have not yet investigated LSST data (which is far more heterogeneous in depth, PSF size, and crowding) to see if the same issue is present in the absence of this incorrect "correction".
+Our suspicion is that background and blending effects are often much more important than these changes in threshold.
 
 .. _issues_dia:
 
