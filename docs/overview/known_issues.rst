@@ -108,10 +108,13 @@ The aperture correction scheme used in Rubin processing (see :doc:`/processing/c
 
 - These aperture corrections are well-defined for point sources only, but they are still applied for most of the galaxy-focused photometry algorithms (the ``sersic_*`` fluxes are the sole exception), since this at least makes them well-calibrated for poorly-resolved galaxies.
 
-- Coadding apertures with the same weights as the images is only correct in the limit that the images have the same PSF.
-  For fixed-aperture photometry a different combination should be used (and will be used in future data releases, if this scheme is used at all), and for PSF-dependent photometry no formally correct combination is possible.
-
 - Ratios of fluxes on even bright stars can be very noisy, and in some cases the aperture correction is a significant fraction of the error budget.
+
+- Coadding apertures with the same weights as the images is only correct in the limit that the images have the same PSF.
+  For fixed-aperture photometry a different combination should be used (and will be used in future data releases, if this scheme is used at all), and for PSF-dependent photometry no formally correct coaddition scheme is possible.
+
+The impact of the last bullet is much more severe than we expected in DP2, with the GAaP and Kron photometry suffering biases of ~2% in some parts of the sky.
+The PSF and CModel fluxes are mostly unaffected, though we have seen some issues with CModel aperture corrections in the y band.
 
 Photometric calibration: background oversubtraction
 ----------------------------------------------------
