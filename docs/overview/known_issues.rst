@@ -92,7 +92,7 @@ Coadd astrometry: galaxy RA bias
 --------------------------------
 
 Galaxy Right Ascension (but not Declination) has a magnitude-dependent bias, seen when compared to external catalogs (Euclid, DES, and others) and confirmed in injection runs.
-This may be related to the way the aperture used in ``SdssCentroid`` grows with source brightness.
+We do not have an explanation for this effect.
 Exponential and Sersic model centroids, which have a free centroid parameter, are generally more accurate and have a smaller bias.
 
 
@@ -108,10 +108,13 @@ The aperture correction scheme used in Rubin processing (see :doc:`/processing/c
 
 - These aperture corrections are well-defined for point sources only, but they are still applied for most of the galaxy-focused photometry algorithms (the ``sersic_*`` fluxes are the sole exception), since this at least makes them well-calibrated for poorly-resolved galaxies.
 
-- Coadding apertures with the same weights as the images is only correct in the limit that the images have the same PSF.
-  For fixed-aperture photometry a different combination should be used (and will be used in future data releases, if this scheme is used at all), and for PSF-dependent photometry no formally correct combination is possible.
-
 - Ratios of fluxes on even bright stars can be very noisy, and in some cases the aperture correction is a significant fraction of the error budget.
+
+- Coadding apertures with the same weights as the images is only correct in the limit that the images have the same PSF.
+  For fixed-aperture photometry a different combination should be used (and will be used in future data releases, if this scheme is used at all), and for PSF-dependent photometry no formally correct coaddition scheme is possible.
+
+The impact of the last bullet is much more severe than we expected in DP2, with the GAaP and Kron photometry suffering biases of ~2% in some parts of the sky.
+The PSF and CModel fluxes are mostly unaffected, though we have seen some issues with CModel aperture corrections in the y band.
 
 Photometric calibration: background oversubtraction
 ----------------------------------------------------
@@ -119,6 +122,9 @@ Photometric calibration: background oversubtraction
 Photometrically-derived background offset QA plots reveal systematic oversubtraction in all bands, worsening toward redder bands and in the densest regions.
 DP2 includes many dense regions, making this effect more pronounced.
 This oversubtraction can affect photometry and PSF estimation in crowded fields.
+
+Some amount of oversubtraction is a deliberate choice, as a way to mitigate challenging deblending scenarios and/or biases in the measurements of the neighbors of large objects (especially bright stars).
+But we believe the current level of oversubtraction is more than we actually need for our current deblender.
 
 Absolute calibration: AB offsets
 --------------------------------
@@ -135,8 +141,6 @@ These offsets are smaller than those discovered and corrected prior to DP1, but 
 
 Users who compute synthetic photometry using the DP2 relative passbands should therefore expect the resulting synthetic magnitudes to differ from observed DP2 photometry by the offsets listed below.
 
-
-
 The offset is defined as
 
 .. math::
@@ -149,14 +153,11 @@ Thus, to place observed DP2 photometry onto the AB system, subtract the offsets:
 
    m_{AB} = m_{obs} - m_{offset}.
 
-
-
 These offsets will be removed for Rubin DR1, when the final standard passbands, constrained by LSSTCam in-situ throughput measurements and an updated absolute calibration of The Monster reference catalog, are adopted.
 
 
 AB Magnitude Offsets for the LSST DP2 Photometric System
 --------------------------------------------------------
-
 
 +------+--------+-----------------+----------------+-------------+
 | band | n_band |m_obs\*          |m_AB\*\*        |m_offset     |
@@ -174,15 +175,12 @@ AB Magnitude Offsets for the LSST DP2 Photometric System
 | y    | 10     | 16.237          | 16.238         | -0.002      |
 +------+--------+-----------------+----------------+-------------+
 
-
 \* Observed LSST DP2 magnitude for the HST spectrophotometric standard
 C26202, computed as the median of all source-table magnitude measurements
 in the corresponding band.
 
 \*\* Synthetic AB magnitude derived from the HST/STIS reference spectrum
 ``c26202_stiswfcnic_007`` of C26202 and integrated through the DP2 relative bandpass for the corresponding filter provided by FGCM.
-
-
 
 Aperture flux uncertainties
 ---------------------------
@@ -260,9 +258,8 @@ Users who are concerned that inclusion of forced measurements for objects for wh
 Background subtraction
 =======================
 
-The ``SkyCorrectionTask`` that performs full-focal-plane background correction is not designed to accommodate detector-to-detector offsets in the input data.
+The ``SkyCorrectionTask`` that performs full-focal-plane background correction (which feeds the "pretty" backgrounds attached to the ``deep_coadd`` products, not our default backgrounds) is not designed to accommodate detector-to-detector offsets in the input data.
 These offsets arise from several sources, including E2V/ITL sensor differences, offset detectors, and offset REBs, and are more pronounced in the u and y bands.
-A new full-focal-plane background fitter is under development but was not ready for DP2.
 
 
 .. _issues_coadds:
@@ -307,8 +304,8 @@ Object catalog
 Objects spanning multiple cell footprints
 -----------------------------------------
 
-There is no column to identify objects whose cells span multiple footprints, and which therefore effectively have ``INEXACT_PSF`` for their measurements.
-What to do about this has not yet been decided.
+There is no column to identify objects whose footprints span multiple cells with different visits contributing, and which therefore effectively have ``INEXACT_PSF`` for their measurements.
+In future releases we will either mark these objects with ``INEXACT_PSF`` or define a new flag of them.
 
 Duplicate or missing objects near patch boundaries
 --------------------------------------------------
@@ -320,9 +317,10 @@ Similarly, the ``exponential_ra``/``exponential_dec`` and ``sersic_ra``/``sersic
 Matching to the object_shear_all table
 --------------------------------------
 
-The ``object_shear_all`` table has a completely different set of rows from the Object table: it includes rows with ``is_tract_inner == False``, but not rows with ``is_patch_inner == False``.
-Users will need to be careful when comparing or matching the two tables.
+The ``object_shear_all`` table has a completely different set of rows from the Object table.
+This is intentional: matching the shear table to any set of detections sabotages its ability to calibrate detection biases.
 
+Users applying similar code to both tables (even when not matching them) should also be aware that ``object_shear_all`` also contains ``tract``-overlap deduplicates, while Object does not.
 
 Bug in calculation of blendedness parameter
 -------------------------------------------
@@ -335,7 +333,18 @@ The ``inputCount`` column is incorrect
 In the ``Object`` table, the ``<f>_inputCount`` column is the sum of *all* visits that overlap the object's coordinates, not the sum of the visits that actually contributed to the deep coadd cell in which that object is located.
 Instead of  ``<f>_inputCount``, use the deep coadd image provenance data to get the contributing visits at a given location, as demonstrated in the :doc:`Tutorial </tutorials/index>` notebook for the deep coadd images (see the 202-series of tutorials on images).
 
+Unintentionally low detection thresholds
+----------------------------------------
 
+The detection algorithm we run on coadds includes a self-calibration step, in which measurements are performed on nominally empty areas of sky and used to adjust the detection threshold and background level to correct for correlated noise and overall offsets.
+This behavior was added in 2018 to push our detections fainter in HSC deep fields, where visually-apparent faint galaxies were previously being missed, and by that measure, it seemed to work.
+But the threshold correction was always the reciprocal of what it should have been, and our assumption that the noise correlations cause the missing detections was backward.
+The net effect in DP2 is that our effective coadd detection threshold is often closer to 4-sigma than 5-sigma, and hence false detection rates are higher than they should be.
+
+Users are advised to always filter objects by the most relevant flux S/N for their science cases to mitigate this (this is always a good idea, even in the absence of thresholding bugs).
+
+The actual cause of missing detections in HSC deep fields is not currently understood, and we have not yet investigated LSST data (which is far more heterogeneous in depth, PSF size, and crowding) to see if the same issue is present in the absence of this incorrect "correction".
+Our suspicion is that background and blending effects are often much more important than these changes in threshold.
 
 .. _issues_dia:
 
@@ -448,7 +457,6 @@ Missing ForcedSources
 Approximately 3% of visit images in the coadded area that were processed successfully and included in coadd construction were not measured during force photometry and did not generate ``ForcedSources``.
 The affected images had failed image differencing, and because force photometry is normally performed on both the visit image and its corresponding difference image by the same task, the pipeline skipped both types of force photometry since the required inputs were not all available.
 In some areas where very few visits were obtained, this means there may be ``Objects`` that have no corresponding ``ForcedSources`` at all.
-In future data releases this task will be corrected to perform visit image force photometry regardless of the difference image status.
 
 
 .. _issues_productdifferences:
